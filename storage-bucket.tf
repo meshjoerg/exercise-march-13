@@ -15,6 +15,18 @@ provider "google" {
 resource "google_storage_bucket" "mybucket" {
   name     = "iac-bucket-test-frankfurt-school-2026" # ⚠️ Ensure globally unique
   location = "us-west1"
+
+  uniform_bucket_level_access = true
+
+  versioning {
+    enabled = true
+  }
+
+  labels = {
+    environment = "student-lab"
+    managed_by  = "terraform"
+  }
+
 }
 
 output "bucket_name" {
